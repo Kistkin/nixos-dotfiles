@@ -1,0 +1,84 @@
+gestures {
+    hot-corners {
+        off
+    }
+}
+input {
+    keyboard {
+        xkb {
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        natural-scroll
+        }
+    mouse {
+    }
+    trackpoint {
+    }
+}
+
+layout {
+    gaps 8
+    background-color "transparent"
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+    border {
+        off
+        width 4
+        active-color   "#707070"      // Neutral gray
+        inactive-color "#d0d0d0"      // Light gray
+        urgent-color   "#cc4444"      // Softer red
+    }
+    focus-ring {
+        width 2
+        active-color   "#00bbff"      // Medium gray
+        inactive-color "#505050"      // Dark gray
+    }
+    shadow {
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#0007"
+    }
+}
+overview {
+	zoom 0.40
+    	backdrop-color "#777777"
+    workspace-shadow {
+        off
+    }
+}
+environment {
+  XDG_CURRENT_DESKTOP "niri"
+  QT_QPA_PLATFORM "wayland"
+  ELECTRON_OZONE_PLATFORM_HINT "auto"
+  TERMINAL "kitty"
+}
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+include "keybinds.kdl"
+spawn-at-startup "noctalia"
+spawn-at-startup "polkit-gnome-authentication-agent-1"
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+output "eDP-1" {
+     position x=0 y=0
+     mode "1200x1080@144.000"
+     scale 1.0
+}
+
+include "noctalia.kdl"
