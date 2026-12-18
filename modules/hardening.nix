@@ -26,6 +26,38 @@
     upload.enable = false;
   };
 
+  boot.blacklistedKernelModules = [
+    "dccp"
+    "sctp"
+    "rds"
+    "tipc"
+    "firewire_core"
+    "firewire_ohci"
+    "cramfs"
+    "freevxfs"
+    "jffs2"
+    "hfs"
+    "hfsplus"
+    "udf"
+    "vivid"
+    "atm"
+    "appletalk"
+    "decnet"
+    "ipx"
+    "p8022"
+    "psnap"
+    "ax25"
+    "x25"
+    "rose"
+    "netrom"
+    "n_hdlc"
+    "can"
+    "can_raw"
+    "floppy"
+    "pcspkr"
+    "snd_pcsp"
+  ];
+
   # Temporary log storage
   fileSystems."/var/log" = {
     device = "none";
@@ -59,7 +91,7 @@
   # Security hardening
   security = {
     protectKernelImage = true;
-
+    forcePageTableIsolation = true;
     apparmor.enable = true;
     auditd.enable = true;
     audit.enable = true;
